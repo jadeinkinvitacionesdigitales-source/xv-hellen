@@ -95,9 +95,15 @@
 
   /* ---------- portada de video: botón "Ver invitación" ---------- */
   var portada = q('#apertura'), vid = q('#apertura-video'), abierta = false;
+  var fundiendo = false;
+  // Si el teléfono pausa el video sin que lo pida nadie, vuelve a seguir hasta que se abra la invitación.
+  vid.addEventListener('pause', function () {
+    if (!abierta && !fundiendo && !vid.ended && document.visibilityState === 'visible') vid.play().catch(function () {});
+  });
   function verInvitacion() {
     if (abierta) return; abierta = true;
     // El audio del video baja poco a poco y se detiene; entra la música de fondo.
+    fundiendo = true;
     var baja = setInterval(function () {
       vid.volume = Math.max(0, vid.volume - 0.1);
       if (vid.volume <= 0.01) { clearInterval(baja); vid.pause(); }
@@ -126,7 +132,8 @@
     portada.appendChild(aviso);
     var activar = function () {
       if (abierta) return;
-      vid.muted = false; vid.volume = 1; vid.play().catch(function () {});
+      vid.muted = false; vid.volume = 1;
+      if (vid.paused) vid.play().catch(function () {});
       aviso.remove();
       ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { document.removeEventListener(t, activar, true); });
     };
