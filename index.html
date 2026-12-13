@@ -23,16 +23,16 @@
 <link rel="canonical" href="https://jadeinkinvitacionesdigitales-source.github.io/xv-hellen/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google" content="notranslate">
-<meta name="theme-color" content="#1d2f73">
+<meta name="theme-color" content="#6e1523">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almendra:wght@400;700&family=Almendra+SC&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=2">
-<script src="config.js?v=2"></script>
+<link rel="stylesheet" href="css/estilos.css?v=5">
+<script src="config.js?v=3"></script>
 </head>
 <body class="cerrado">
 
-<!-- SVG de los palos de la baraja (se reutilizan) -->
+<!-- Palos de la baraja (se reutilizan) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="pica" viewBox="0 0 32 32"><path d="M16 2C12 8 4 12 4 19a6 6 0 0 0 10.5 4L13 30h6l-1.5-7A6 6 0 0 0 28 19c0-7-8-11-12-17z"/></symbol>
   <symbol id="trebol" viewBox="0 0 32 32"><circle cx="16" cy="9" r="6"/><circle cx="9" cy="18" r="6"/><circle cx="23" cy="18" r="6"/><path d="M14.5 17h3l2 13h-7z"/></symbol>
@@ -40,35 +40,31 @@
   <symbol id="corazon" viewBox="0 0 32 32"><path d="M16 29S3 20.5 3 11.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 13 3.5C29 20.5 16 29 16 29z"/></symbol>
 </svg>
 
-<!-- ============ APERTURA (video de la cerradura) ============ -->
-<button class="apertura" id="apertura" type="button" aria-label="Abrir la invitación">
-  <video id="apertura-video" src="media/apertura.mp4" poster="media/apertura-poster.jpg" muted playsinline preload="auto"></video>
+<!-- ============ PORTADA DE VIDEO (intro) ============ -->
+<div class="apertura" id="apertura" role="dialog" aria-label="Portada de la invitación">
+  <video id="apertura-video" src="media/intro.mp4" poster="media/intro-poster.jpg" muted loop autoplay playsinline preload="auto"></video>
   <span class="apertura-velo"></span>
-  <span class="apertura-texto" id="apertura-texto">
-    <span class="apertura-ante">Mis XV años</span>
-    <span class="apertura-nombre">Hellen</span>
-    <span class="apertura-toca"><svg><use href="#corazon"/></svg> Toca para entrar</span>
-  </span>
-</button>
+  <img class="apertura-logo" src="media/elementos/titulo-hellen.webp" alt="Hellen en el País de las Maravillas">
+  <button class="boton boton-oro apertura-boton" id="apertura-boton" type="button">Ver invitación</button>
+</div>
+
+<!-- Cartas que caen al hacer scroll (las llena el script) -->
+<div class="cartas" id="cartas" aria-hidden="true"></div>
 
 <main id="invitacion">
 
   <!-- ============ PORTADA ============ -->
   <section class="portada">
-    <div class="jardin jardin-portada" aria-hidden="true"></div>
-    <img class="rosas-arriba" src="media/elementos/rosas-azules.webp" alt="" aria-hidden="true">
-    <img class="portada-sombrero flota" src="media/elementos/sombrero.webp" alt="" aria-hidden="true">
-    <img class="portada-mariposas aletea" src="media/elementos/mariposas.webp" alt="" aria-hidden="true">
-
     <div class="foto foto-portada" data-foto="portada"><span class="foto-vacia">Foto principal<br><small>de la quinceañera</small></span></div>
-
     <div class="portada-titulo">
       <h1><img class="titulo-img" src="media/elementos/titulo-hellen.webp" alt="Hellen en el País de las Maravillas"></h1>
     </div>
+    <p class="ven">Ven y acompáñanos a celebrar mis XV años</p>
   </section>
 
   <!-- ============ BIENVENIDA + MÚSICA ============ -->
   <section class="bienvenida revela">
+    <div class="bien-texto">
     <p class="texto-grande">Crucé el espejo y llegué a un mundo mágico, donde los relojes corren distinto y los sueños se vuelven realidad.</p>
     <p>Estás cordialmente invitado a celebrar mis quince años en una noche de fantasía donde todo es posible.</p>
 
@@ -82,18 +78,20 @@
       </div>
       <audio id="cancion" preload="none" loop></audio>
     </div>
+    </div>
 
+    <div class="bien-quince">
     <div class="quince" aria-label="15 años">
       <span class="quince-num">15</span>
       <span class="quince-txt">Años</span>
+    </div>
     </div>
   </section>
 
   <!-- ============ FECHA ============ -->
   <section class="fecha">
+    <div class="fondo f-mesa" aria-hidden="true"></div>
     <div class="tarjeta revela">
-      <img class="lado lado-izq" src="media/elementos/rosas-lado.webp" alt="" aria-hidden="true">
-      <img class="lado lado-der" src="media/elementos/rosas-lado.webp" alt="" aria-hidden="true">
       <div class="colgante" aria-hidden="true">
         <img class="colgante-relojes balancea" src="media/elementos/relojes-colgantes.webp" alt="">
       </div>
@@ -103,30 +101,32 @@
       <p class="fecha-hora">Hora 9:00 p. m.</p>
       <a class="boton boton-claro" id="btn-calendario" href="#" target="_blank" rel="noopener">Agendar en mi calendario</a>
     </div>
+    <p class="evento-curioso revela">Este no es un evento cualquiera, es la fiesta donde los sueños cobran vida y las maravillas nunca cesan.</p>
   </section>
 
   <!-- ============ PADRES ============ -->
-  <section class="padres revela">
-    <h2 class="titulo-seccion">Con el amor de mis padres</h2>
-    <p class="nombre-padre">Jhoan Romero</p>
-    <p class="y">&amp;</p>
-    <p class="nombre-padre">Milcíades Barrios</p>
+  <section class="padres">
+    <div class="fondo f-padres" aria-hidden="true"></div>
+    <div class="tarjeta revela">
+      <p class="te-invitan">Te invitan cordialmente</p>
+      <h2 class="titulo-seccion">Mis padres</h2>
+      <p class="nombre-padre">Jhoan Romero</p>
+      <p class="y">&amp;</p>
+      <p class="nombre-padre">Milcíades Barrios</p>
+    </div>
   </section>
 
-  <!-- ============ FRASE + CONEJO ============ -->
+  <!-- ============ FRASE ============ -->
   <section class="frase">
-    <div class="jardin jardin-frase" aria-hidden="true"></div>
-    <img class="frase-conejo revela-der" src="media/elementos/conejo.webp" alt="" aria-hidden="true">
+    <div class="fondo f-jardin" aria-hidden="true"></div>
     <p class="frase-texto revela">Llego tarde<br>a la niñez<br><span>y a tiempo a mis sueños…</span></p>
     <div class="foto foto-frase" data-foto="frase"><span class="foto-vacia">Foto de la quinceañera</span></div>
   </section>
 
   <!-- ============ RECEPCIÓN ============ -->
   <section class="recepcion">
+    <div class="fondo f-espiral" aria-hidden="true"></div>
     <div class="tarjeta revela">
-      <img class="lado lado-izq" src="media/elementos/rosas-lado.webp" alt="" aria-hidden="true">
-      <img class="lado lado-der" src="media/elementos/rosas-lado.webp" alt="" aria-hidden="true">
-      <img class="tarjeta-hongo" src="media/elementos/hongo.webp" alt="" aria-hidden="true">
       <h2 class="titulo-seccion">Recepción</h2>
       <p class="lugar-nombre">“Hotel Summit Rainforest”</p>
       <p class="lugar-salon">Salón 360</p>
@@ -140,7 +140,8 @@
 
   <!-- ============ CUENTA REGRESIVA ============ -->
   <section class="cuenta revela">
-    <div class="jardin jardin-cuenta" aria-hidden="true"></div>
+    <div class="fondo f-jardin" aria-hidden="true"></div>
+    <div class="cuenta-caja">
     <img class="cuenta-reloj gira" src="media/elementos/reloj-derretido.webp" alt="" aria-hidden="true">
     <h2 class="titulo-oro cuenta-titulo">Solo faltan</h2>
     <div class="cuenta-numeros" id="cuenta">
@@ -149,10 +150,12 @@
       <div><span id="c-min">00</span><small>Minutos</small></div><b>:</b>
       <div><span id="c-seg">00</span><small>Segundos</small></div>
     </div>
+    </div>
   </section>
 
   <!-- ============ ITINERARIO ============ -->
   <section class="itinerario">
+    <div class="fondo f-portada" aria-hidden="true"></div>
     <h2 class="titulo-seccion revela">Itinerario</h2>
     <ol class="linea">
       <li class="revela"><img src="media/elementos/letrero.webp" alt=""><span class="palo"><svg><use href="#pica"/></svg></span><p><b>9:00 p. m.</b>Recepción</p></li>
@@ -172,10 +175,8 @@
 
   <!-- ============ VESTIMENTA ============ -->
   <section class="vestimenta">
+    <div class="fondo f-conejos" aria-hidden="true"></div>
     <div class="tarjeta revela">
-      <img class="lado lado-izq" src="media/elementos/rosas-lado.webp" alt="" aria-hidden="true">
-      <img class="lado lado-der" src="media/elementos/rosas-lado.webp" alt="" aria-hidden="true">
-      <img class="tarjeta-alicia" src="media/elementos/alicia.webp" alt="" aria-hidden="true">
       <h2 class="titulo-seccion">Vestimenta</h2>
       <p class="sub-seccion">Formal</p>
       <svg class="gancho" viewBox="0 0 64 32" aria-hidden="true"><path d="M32 10a4 4 0 1 1 4-4c0 3-4 3-4 7L4 27h56L32 13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -186,39 +187,43 @@
   </section>
 
   <!-- ============ REGALOS ============ -->
-  <section class="regalos revela">
-    <div class="jardin jardin-regalos" aria-hidden="true"></div>
-    <h2 class="titulo-oro titulo-grande">Regalos</h2>
-    <p>En esta noche mágica tu presencia es mi mejor regalo. Si deseas añadir una chispa más de magia, habrá un buzón para la <b>lluvia de sobres</b>, que guardaré con mucho cariño.</p>
+  <section class="regalos">
+    <div class="revela">
+      <h2 class="titulo-oro titulo-grande">Regalos</h2>
+      <p>En esta noche mágica tu presencia es mi mejor regalo. Si deseas añadir una chispa más de magia, habrá un buzón para la <b>lluvia de sobres</b>, que guardaré con mucho cariño.</p>
+    </div>
     <img class="regalos-gato flota-suave" src="media/elementos/gato.webp" alt="" aria-hidden="true">
   </section>
 
   <!-- ============ GALERÍA (invitados suben fotos) ============ -->
   <section class="galeria">
+    <div class="fondo f-portada" aria-hidden="true"></div>
     <div class="tarjeta revela">
-      <img class="tarjeta-espejo" src="media/elementos/espejo.webp" alt="" aria-hidden="true">
       <h2 class="titulo-seccion">Mi galería</h2>
       <p>Me encantaría ver mis XV a través de tus ojos. ¡Sube tus mejores fotos!</p>
-      <a class="boton boton-oro" id="btnDrive" href="#" target="_blank" rel="noopener" style="display:none">
+      <a class="boton boton-oro" id="btnDrive" href="#" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 5h-3v6h-4V8H7zM5 18h14v2H5z"/></svg> Subir mis fotos
       </a>
     </div>
   </section>
 
   <!-- ============ PLAYLIST ============ -->
-  <section class="playlist revela">
-    <h2 class="titulo-seccion">Playlist</h2>
-    <p>¿Qué canción no puede faltar en la fiesta del Sombrerero?</p>
-    <form class="formulario" id="form-cancion">
-      <input type="text" id="cancion-nombre" placeholder="Canción y artista" required>
-      <button class="boton boton-azul" type="submit">Sugerir canción</button>
-    </form>
+  <section class="playlist">
+    <div class="fondo f-verde" aria-hidden="true"></div>
+    <div class="tarjeta revela">
+      <h2 class="titulo-seccion">Playlist</h2>
+      <p>¿Qué canción no puede faltar en la fiesta del Sombrerero?</p>
+      <form class="formulario" id="form-cancion">
+        <input type="text" id="cancion-nombre" placeholder="Canción y artista" required>
+        <button class="boton boton-azul" type="submit">Sugerir canción</button>
+      </form>
+    </div>
   </section>
 
   <!-- ============ MENSAJE PARA LA QUINCEAÑERA ============ -->
   <section class="mensaje">
+    <div class="fondo f-rojo" aria-hidden="true"></div>
     <div class="tarjeta revela">
-      <img class="tarjeta-mariposas aletea" src="media/elementos/mariposas.webp" alt="" aria-hidden="true">
       <h2 class="titulo-seccion">Un mensaje para Hellen</h2>
       <p>Déjale unas palabras bonitas para guardar en su libro de recuerdos.</p>
       <form class="formulario" id="form-mensaje">
@@ -231,9 +236,8 @@
 
   <!-- ============ CONFIRMAR ASISTENCIA ============ -->
   <section class="rsvp">
+    <div class="fondo f-mesa" aria-hidden="true"></div>
     <div class="tarjeta revela">
-      <img class="lado lado-izq" src="media/elementos/rosas-lado.webp" alt="" aria-hidden="true">
-      <img class="lado lado-der" src="media/elementos/rosas-lado.webp" alt="" aria-hidden="true">
       <h2 class="titulo-seccion">Confirma tu asistencia</h2>
       <p>Tu lugar en la mesa del té ya está reservado. Por favor confírmame antes del <b>15 de enero de 2027</b>.</p>
       <form class="formulario" id="form-rsvp">
@@ -252,14 +256,13 @@
 
   <!-- ============ CIERRE ============ -->
   <section class="cierre">
-    <div class="jardin jardin-cierre" aria-hidden="true"></div>
+    <div class="fondo f-trono" aria-hidden="true"></div>
     <div class="foto foto-final" data-foto="final"><span class="foto-vacia">Foto de cierre</span></div>
     <div class="cierre-texto revela">
       <p class="titulo-oro titulo-grande">¡Te espero!</p>
       <p>Gracias por ser parte de esta aventura en el País de las Maravillas.</p>
       <p class="firma">Hellen Jhoani</p>
     </div>
-    <img class="rosas-abajo" src="media/elementos/rosas-azules.webp" alt="" aria-hidden="true">
   </section>
 
 </main>
@@ -270,6 +273,6 @@
 
 <div class="aviso" id="aviso" role="status"></div>
 
-<script src="js/invitacion.js?v=2"></script>
+<script src="js/invitacion.js?v=4"></script>
 </body>
 </html>

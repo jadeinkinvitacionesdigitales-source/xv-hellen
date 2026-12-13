@@ -30,9 +30,22 @@
     album.appendChild(d);
   });
 
+  /* álbum: las fotos cambian solas */
+  (function albumAuto() {
+    var fila = q('#album'), fotos = fila.children, i = 0;
+    if (fotos.length < 2 || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    setInterval(function () {
+      i = (i + 1) % fotos.length;
+      var f = fotos[i];
+      fila.scrollTo({ left: f.offsetLeft - fila.offsetLeft - (fila.clientWidth - f.offsetWidth) / 2, behavior: i === 0 ? 'auto' : 'smooth' });
+    }, 3500);
+  })();
+
   /* ---------- enlaces ---------- */
   if (C.mapa) q('#btn-mapa').href = C.mapa;
-  if (C.drive) { var d = q('#btnDrive'); d.href = C.drive; d.style.display = 'inline-flex'; }
+  var btnDrive = q('#btnDrive');
+  if (C.drive) { btnDrive.href = C.drive; }
+  else { btnDrive.addEventListener('click', function (e) { e.preventDefault(); aviso('La carpeta para subir fotos aún no está lista'); }); }
   (function calendario() {
     var f = function (iso) { return new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
     var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
@@ -80,42 +93,61 @@
   });
   if (!C.cancion) rep.style.display = 'none';
 
-  /* ---------- apertura ---------- */
-  var ap = q('#apertura'), vid = q('#apertura-video'), abierta = false;
-  function entrar() {
+  /* ---------- portada de video: botón "Ver invitación" ---------- */
+  var portada = q('#apertura'), vid = q('#apertura-video'), abierta = false;
+  function verInvitacion() {
     if (abierta) return; abierta = true;
-    ap.classList.add('fuera');
+    tocar();                       // el toque permite que empiece la música
+    portada.classList.add('fuera');
     body.classList.remove('cerrado'); body.classList.add('abierto');
     window.scrollTo(0, 0);
-    setTimeout(function () { ap.remove(); }, 1300);
+    setTimeout(function () { portada.remove(); }, 1100);
+    if (!reduce) setTimeout(function () { document.querySelectorAll('.revela').forEach(function (el) { el.classList.add('visto'); }); }, 0);
   }
-  // El video arranca solo (sin sonido). Al terminar aparece "Toca para entrar".
-  // Si la persona toca durante el video, empieza la música y entra al terminar.
-  var quiereEntrar = false, termino = false;
-  function iniciarVideo() {
-    ap.classList.add('reproduciendo');
-    var p = vid.play();
-    if (p && p.catch) p.catch(function () { ap.classList.remove('reproduciendo'); }); // sin autoplay: espera el toque
-  }
-  ap.addEventListener('click', function () {
-    tocar();
-    if (termino) { entrar(); return; }
-    if (!ap.classList.contains('reproduciendo') || vid.paused) {
-      quiereEntrar = true; ap.classList.add('reproduciendo');
-      var p = vid.play(); if (p && p.catch) p.catch(entrar);
-      return;
+  q('#apertura-boton').addEventListener('click', verInvitacion);
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Intro en bucle sin sonido. Si el navegador no la deja arrancar sola, se queda el poster.
+  var p0 = vid.play(); if (p0 && p0.catch) p0.catch(function () {});
+  // ?abierta en la dirección salta la portada (para revisar la invitación)
+  if (/[?&]abierta/.test(location.search)) { portada.remove(); body.classList.remove('cerrado'); body.classList.add('abierto'); abierta = true; }
+
+  /* ---------- cartas que caen al hacer scroll ---------- */
+  var PALOS = ['corazon', 'diamante', 'pica', 'trebol'];
+  var cartasEl = q('#cartas');
+  var cartas = [];
+  function crearCartas() {
+    var W = cartasEl.clientWidth || 480;
+    for (var i = 0; i < 16; i++) {
+      var el = document.createElement('div');
+      var palo = PALOS[i % 4];
+      var roja = palo === 'corazon' || palo === 'diamante';
+      el.className = 'carta ' + (roja ? 'roja' : 'negra');
+      el.innerHTML = '<svg viewBox="0 0 32 32"><use href="#' + palo + '"/></svg>';
+      cartasEl.appendChild(el);
+      cartas.push({
+        el: el,
+        x: Math.random() * (W - 40),
+        y0: Math.random() * (window.innerHeight + 200),     // posición inicial en la pantalla
+        v: 0.05 + Math.random() * 0.07,                      // px por milisegundo (caen solas)
+        r0: (Math.random() - 0.5) * 60,
+        spin: (Math.random() - 0.5) * 0.4,
+        s: 0.75 + Math.random() * 0.5
+      });
     }
-    if (quiereEntrar) { entrar(); return; } // segundo toque = saltar
-    quiereEntrar = true; ap.classList.add('tocado');
-  });
-  vid.addEventListener('ended', function () {
-    termino = true;
-    if (quiereEntrar) entrar();
-    else { ap.classList.remove('reproduciendo'); ap.classList.add('final'); }
-  });
-  vid.addEventListener('error', function () { termino = true; ap.classList.remove('reproduciendo'); });
-  if (!/[?&]abierta/.test(location.search)) iniciarVideo();
-  if (/[?&]abierta/.test(location.search)) { entrar(); document.querySelectorAll('.revela, .revela-der').forEach(function (el) { el.classList.add('visto'); }); }
+  }
+  var ticking = false;
+  function pintarCartas(t) {
+    var H = window.innerHeight + 120;
+    for (var i = 0; i < cartas.length; i++) {
+      var c = cartas[i];
+      var y = ((c.y0 + t * c.v) % H + H) % H - 60;     // cae sola y vuelve a entrar por arriba
+      c.el.style.transform = 'translate3d(' + c.x + 'px,' + y + 'px,0) rotate(' + (c.r0 + t * c.spin) + 'deg) scale(' + c.s + ')';
+    }
+  }
+  if (!reduce) {
+    crearCartas();
+    (function animar(t) { pintarCartas(t); requestAnimationFrame(animar); })(0);
+  }
 
   /* ---------- cuenta regresiva ---------- */
   var meta = new Date(C.fecha).getTime();
@@ -133,7 +165,7 @@
   var obs = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); obs.unobserve(e.target); } });
   }, { threshold: 0.15 }) : null;
-  document.querySelectorAll('.revela, .revela-der').forEach(function (el) { obs ? obs.observe(el) : el.classList.add('visto'); });
+  document.querySelectorAll('.revela').forEach(function (el) { obs ? obs.observe(el) : el.classList.add('visto'); });
 
   /* ---------- WhatsApp ---------- */
   function whatsapp(texto) {

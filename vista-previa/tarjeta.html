@@ -1,30 +1,28 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Almendra+SC&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{width:1200px;height:630px;overflow:hidden;font-family:"Cormorant Garamond",serif;color:#1d2f73;position:relative;
-  background:radial-gradient(ellipse 55% 55% at 50% 52%,#fff 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#e6effd,#c9dcf8 60%,#dbe7fb)}
-.rosas{position:absolute;width:250px}
-.r1{left:-10px;top:-20px}.r2{right:-10px;top:-20px;transform:scaleX(-1)}
-.conejo{position:absolute;right:40px;bottom:20px;width:190px}
-.sombrero{position:absolute;left:60px;bottom:30px;width:180px;transform:rotate(-12deg)}
-.mariposas{position:absolute;right:250px;top:150px;width:70px}
-.centro{position:absolute;left:0;right:0;top:120px;text-align:center}
-.ante{font-family:"Almendra SC";font-size:30px;letter-spacing:.3em}
-.titulo{width:620px;margin:6px auto 0;display:block;filter:drop-shadow(0 3px 4px rgba(29,47,115,.35))}
-.datos{margin-top:16px;font-size:30px;font-weight:600;letter-spacing:.04em}
-.lugar{font-size:26px;font-style:italic}
-</style></head>
-<body>
-<img class="rosas r1" src="../media/elementos/rosas-lado.webp">
-<img class="rosas r2" src="../media/elementos/rosas-lado.webp">
-<img class="sombrero" src="../media/elementos/sombrero.webp">
-<img class="conejo" src="../media/elementos/conejo.webp">
-<div class="centro">
-  <p class="ante">MIS XV AÑOS</p>
-  <img class="titulo" src="../media/elementos/titulo-hellen.webp">
-  <p class="datos">Viernes 29 de enero de 2027 · 9:00 p. m.</p>
-  <p class="lugar">Hotel Summit Rainforest · Salón 360</p>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{background:#2a0a10 url(../media/fondos/rojo.jpg) center/cover;font-family:"Cormorant Garamond",Georgia,serif;color:#2a0408;position:relative}
+body::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,8,14,.1) 0%,rgba(40,8,14,.55) 40%,rgba(40,8,14,.85) 100%)}
+.marco{position:absolute;inset:22px;border:2px solid #e6c77e;outline:1px solid rgba(230,199,126,.5);outline-offset:7px;border-radius:6px}
+.panel{position:absolute;left:600px;top:70px;width:520px;height:490px;background:rgba(251,243,220,.94);border:3px solid #a3141f;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 30px}
+.logo{width:420px;margin-bottom:6px}
+.eyebrow{font-family:Almendra,serif;font-size:24px;letter-spacing:.12em;color:#5e1220;text-transform:uppercase;margin-bottom:4px}
+.fecha{font-family:Almendra,serif;font-size:36px;font-weight:700;color:#a3141f;margin-top:14px}
+.hora{font-size:26px;font-weight:600;color:#2a0408;margin-top:2px}
+.lugar{font-size:24px;font-style:italic;color:#5e1220;margin-top:14px}
+.linea{width:300px;height:1px;background:linear-gradient(90deg,transparent,#a3141f,transparent);margin:14px 0 6px}
+.titulo{position:absolute;left:0;right:0;top:20px;text-align:center}
+</style></head><body>
+<div class="marco"></div>
+<div class="panel">
+  <img class="logo" src="../media/elementos/titulo-hellen.webp" alt="Hellen en el País de las Maravillas">
+  <div class="eyebrow">Mis XV años</div>
+  <div class="linea"></div>
+  <div class="fecha">Viernes 29 de enero de 2027</div>
+  <div class="hora">9:00 p. m.</div>
+  <div class="lugar">Hotel Summit Rainforest · Salón 360</div>
+  <div class="lugar" style="font-size:20px;margin-top:4px">Vía El Paraíso, Panamá</div>
 </div>
 </body></html>
