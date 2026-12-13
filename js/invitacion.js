@@ -97,6 +97,11 @@
   var portada = q('#apertura'), vid = q('#apertura-video'), abierta = false;
   function verInvitacion() {
     if (abierta) return; abierta = true;
+    // El audio del video baja poco a poco y se detiene; entra la música de fondo.
+    var baja = setInterval(function () {
+      vid.volume = Math.max(0, vid.volume - 0.1);
+      if (vid.volume <= 0.01) { clearInterval(baja); vid.pause(); }
+    }, 100);
     tocar();                       // el toque permite que empiece la música
     portada.classList.add('fuera');
     body.classList.remove('cerrado'); body.classList.add('abierto');
@@ -105,9 +110,22 @@
     if (!reduce) setTimeout(function () { document.querySelectorAll('.revela').forEach(function (el) { el.classList.add('visto'); }); }, 0);
   }
   q('#apertura-boton').addEventListener('click', verInvitacion);
+  // Al terminar el video pasa sola a la invitación.
+  vid.addEventListener('ended', verInvitacion);
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Intro en bucle sin sonido. Si el navegador no la deja arrancar sola, se queda el poster.
-  var p0 = vid.play(); if (p0 && p0.catch) p0.catch(function () {});
+  // Con sonido. Si el navegador lo bloquea, arranca en silencio y se activa al primer toque.
+  vid.muted = false; vid.volume = 1;
+  var p0 = vid.play();
+  if (p0 && p0.catch) p0.catch(function () {
+    vid.muted = true; vid.play().catch(function () {});
+    var activar = function () {
+      if (abierta) return;
+      vid.muted = false; vid.volume = 1; vid.play().catch(function () {});
+      portada.removeEventListener('pointerdown', activar);
+    };
+    portada.addEventListener('pointerdown', activar);
+  });
   // ?abierta en la dirección salta la portada (para revisar la invitación)
   if (/[?&]abierta/.test(location.search)) { portada.remove(); body.classList.remove('cerrado'); body.classList.add('abierto'); abierta = true; }
 

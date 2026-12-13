@@ -119,12 +119,14 @@ p + p { margin-top: .7em; }
 .apertura-logo {
   position: absolute; left: 50%; top: 9%; transform: translateX(-50%);
   width: 84%; max-width: 380px; filter: drop-shadow(0 3px 10px rgba(0,0,0,.7));
+  opacity: .5;
 }
 .apertura-ante { font-family: var(--f-sc); letter-spacing: .3em; font-size: 15px; text-transform: uppercase; }
 .apertura-nombre { font-family: var(--f-script); font-size: 68px; line-height: 1.2; }
 .apertura-boton {
-  position: absolute; left: 50%; bottom: 10%; transform: translateX(-50%);
-  margin-top: 0; white-space: nowrap; animation: latido 1.8s ease-in-out infinite;
+  position: absolute; top: 16px; right: 16px; bottom: auto; left: auto; transform: none;
+  margin-top: 0; padding: 8px 16px; font-size: 14px; white-space: nowrap; z-index: 2;
+  background: rgba(20,6,8,.55); border: 1px solid #e6c77e; color: #f6ecd2; border-radius: 20px;
 }
 .apertura.fuera { opacity: 0; visibility: hidden; pointer-events: none; }
 @keyframes latido { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.05); } }
