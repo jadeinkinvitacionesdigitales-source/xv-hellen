@@ -122,7 +122,7 @@
     vid.muted = true; vid.play().catch(function () {});
     var aviso = document.createElement('div');
     aviso.className = 'apertura-sonido';
-    aviso.innerHTML = '<b>Sonido bloqueado</b><span>Toca aquí para escuchar el video con audio</span>';
+    aviso.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.9-2.9-1.4-1.4-2.9 2.9-2.9-2.9-1.4 1.4 2.9 2.9-2.9 2.9 1.4 1.4 2.9-2.9 2.9 2.9 1.4-1.4z"/></svg><span>Toca para sonido</span>';
     portada.appendChild(aviso);
     var activar = function () {
       if (abierta) return;

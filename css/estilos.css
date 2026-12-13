@@ -123,14 +123,12 @@ p + p { margin-top: .7em; }
 }
 .apertura-sonido {
   position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%); z-index: 2;
-  display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
-  width: 78%; max-width: 300px; padding: 14px 18px; box-sizing: border-box;
-  background: rgba(251,243,220,.94); border: 2px solid var(--rojo); border-radius: 10px;
-  box-shadow: 0 10px 24px rgba(40,8,14,.45); color: var(--vino);
-  font-family: var(--f-texto); animation: latido 1.8s ease-in-out infinite;
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  padding: 6px 12px; background: rgba(251,243,220,.9); border: 1px solid var(--rojo); border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(40,8,14,.4); color: var(--vino);
+  font-family: var(--f-texto); font-size: 13px; font-weight: 600;
 }
-.apertura-sonido b { font-family: var(--f-titulo); font-size: 20px; color: var(--rojo); font-weight: 700; }
-.apertura-sonido span { font-size: 17px; font-weight: 600; text-shadow: 0 0 6px rgba(255,248,230,.9); }
+.apertura-sonido svg { width: 16px; height: 16px; fill: var(--rojo); }
 .apertura-ante { font-family: var(--f-sc); letter-spacing: .3em; font-size: 15px; text-transform: uppercase; }
 .apertura-nombre { font-family: var(--f-script); font-size: 68px; line-height: 1.2; }
 .apertura-boton {
