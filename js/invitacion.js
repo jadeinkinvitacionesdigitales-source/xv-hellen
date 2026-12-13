@@ -95,6 +95,7 @@
 
   /* ---------- portada de video: botón "Ver invitación" ---------- */
   var portada = q('#apertura'), vid = q('#apertura-video'), abierta = false;
+  var intro = q('#intro-audio');
   var fundiendo = false;
   // Si el teléfono pausa el video sin que lo pida nadie, vuelve a seguir hasta que se abra la invitación.
   vid.addEventListener('pause', function () {
@@ -102,11 +103,11 @@
   });
   function verInvitacion() {
     if (abierta) return; abierta = true;
-    // El audio del video baja poco a poco y se detiene; entra la música de fondo.
+    // El sonido de la intro baja poco a poco y se detiene; entra la música de fondo.
     fundiendo = true;
     var baja = setInterval(function () {
-      vid.volume = Math.max(0, vid.volume - 0.1);
-      if (vid.volume <= 0.01) { clearInterval(baja); vid.pause(); }
+      intro.volume = Math.max(0, intro.volume - 0.1);
+      if (intro.volume <= 0.01) { clearInterval(baja); intro.pause(); vid.pause(); }
     }, 100);
     tocar();                       // el toque permite que empiece la música
     portada.classList.add('fuera');
@@ -119,25 +120,26 @@
   // Al terminar el video pasa sola a la invitación.
   vid.addEventListener('ended', verInvitacion);
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Intro en bucle sin sonido. Si el navegador no la deja arrancar sola, se queda el poster.
-  // Con sonido. Si el navegador lo bloquea, arranca en silencio y se activa al primer toque.
-  vid.muted = false; vid.volume = 1;
-  var p0 = vid.play();
-  if (p0 && p0.catch) p0.catch(function () {
-    // El navegador no deja sonar sin un toque: se avisa y el primer toque en cualquier parte activa el sonido.
-    vid.muted = true; vid.play().catch(function () {});
-    var aviso = document.createElement('div');
+  // El video va silenciado (siempre puede reproducirse). El sonido sale de un audio aparte,
+  // y si el navegador lo bloquea se avisa y el primer toque lo activa.
+  vid.muted = true; vid.play().catch(function () {});
+  intro.volume = 1;
+  var aviso = null;
+  var sonar = function () {
+    if (abierta) return;
+    var pr = intro.play();
+    if (pr && pr.then) pr.then(function () {
+      if (aviso) { aviso.remove(); aviso = null; }
+      ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { document.removeEventListener(t, sonar, true); });
+    }).catch(function () {});
+  };
+  var p1 = intro.play();
+  if (p1 && p1.then) p1.then(function () {}).catch(function () {
+    aviso = document.createElement('div');
     aviso.className = 'apertura-sonido';
     aviso.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.9-2.9-1.4-1.4-2.9 2.9-2.9-2.9-1.4 1.4 2.9 2.9-2.9 2.9 1.4 1.4 2.9-2.9 2.9 2.9 1.4-1.4z"/></svg><span>Toca para sonido</span>';
     portada.appendChild(aviso);
-    var activar = function () {
-      if (abierta) return;
-      vid.muted = false; vid.volume = 1;
-      if (vid.paused) vid.play().catch(function () {});
-      aviso.remove();
-      ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { document.removeEventListener(t, activar, true); });
-    };
-    ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { document.addEventListener(t, activar, true); });
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { document.addEventListener(t, sonar, true); });
   });
   // ?abierta en la dirección salta la portada (para revisar la invitación)
   if (/[?&]abierta/.test(location.search)) { portada.remove(); body.classList.remove('cerrado'); body.classList.add('abierto'); abierta = true; }
