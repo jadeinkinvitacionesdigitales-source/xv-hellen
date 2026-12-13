@@ -118,13 +118,19 @@
   vid.muted = false; vid.volume = 1;
   var p0 = vid.play();
   if (p0 && p0.catch) p0.catch(function () {
+    // El navegador no deja sonar sin un toque: se avisa y el primer toque en cualquier parte activa el sonido.
     vid.muted = true; vid.play().catch(function () {});
+    var aviso = document.createElement('div');
+    aviso.className = 'apertura-sonido';
+    aviso.innerHTML = '<b>Sonido bloqueado</b><span>Toca aquí para escuchar el video con audio</span>';
+    portada.appendChild(aviso);
     var activar = function () {
       if (abierta) return;
       vid.muted = false; vid.volume = 1; vid.play().catch(function () {});
-      portada.removeEventListener('pointerdown', activar);
+      aviso.remove();
+      ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { document.removeEventListener(t, activar, true); });
     };
-    portada.addEventListener('pointerdown', activar);
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { document.addEventListener(t, activar, true); });
   });
   // ?abierta en la dirección salta la portada (para revisar la invitación)
   if (/[?&]abierta/.test(location.search)) { portada.remove(); body.classList.remove('cerrado'); body.classList.add('abierto'); abierta = true; }
